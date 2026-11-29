@@ -1,0 +1,20 @@
+{
+  "name": "39a_web_rahulmahaseth",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/rahulmahasethh/39A_web_RahulMahaseth#readme",
+  "bugs": {
+    "url": "https://github.com/rahulmahasethh/39A_web_RahulMahaseth/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahulmahasethh/39A_web_RahulMahaseth.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
