@@ -1,39 +1,37 @@
 import express from "express";
-
+import studentsRoutes from "./src/routes/studentRoutes.js";
+import { logger } from "./src/middeware/logger.js";
+import { notFound } from "./src/middeware/notFound.js";
 const app = express();
 const PORT = 8000;
+
+app.use(express.json());
+
+app.use(logger);
 
 
 app.get("/", (req, res) => {
   res.send("backend says hello");
 });
 
-const students = [
-    {id: 1, name: "Rahul",course: "Computing"},
-    {id: 1, name: "Rohan",course: "Computing"},
-    {id: 1, name: "Alina",course: "Computing"},
-    {id: 1, name: "Roohi",course: "Computing"},
-];
-app.get("/api/students",(req,res)=>{
-    res.json(students);
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    message: "Server is healthy",
+  });
 });
 
+app.use("/api/students", studentsRoutes);
 
-
-app.get("/api/health",(req,res)=>{
-    res.json({
-        status:"ok",
-        message:"Server is healthy"
-    });
+app.get("/api/about", (req, res) => {
+  res.json({
+    project: "class",
+    version: "v1.1.0",
+  });
 });
 
-app.get("/api/about",(req,res)=>{  
-    res.json({
-        project:"class",
-        varsion:"v1.1.0"
-    })  
-})
+app.use(notFound);
 
-app.listen((PORT),()=>{
-    console.log(`server started on port ${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Server started on ${PORT}`);
 });
