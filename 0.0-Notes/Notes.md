@@ -12,4 +12,6 @@
         for example: test(login): tested login against all constraints
         with success
 
-        
+
+# jWT
+node -e "console.log(required('crypto').randomBytes(32).toString('hex'))"

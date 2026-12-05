@@ -49,7 +49,7 @@ async function start() {
       console.log(`Server started at ${PORT}`)
     });
   }catch(error){
-    console.error("Could not start the server: ", error.message);
+    console.error("Could not start the server:", error);
     process.exit();
   }
 }
